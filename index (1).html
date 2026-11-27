@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0e">
+<title>STUDY OS</title>
+<style>
+:root{--a:#2f7bff;--bg:#0a0b0e;--card:rgba(255,255,255,.04);--bd:rgba(255,255,255,.08);--tx:#e8ecf4;--mut:#8b93a5;--r:16px;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a) 16%,transparent),transparent),var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100dvh}
+nav{position:sticky;top:0;height:100dvh;padding:22px 14px;border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:4px;background:rgba(10,11,14,.6);backdrop-filter:blur(14px)}
+.logo{font-weight:700;letter-spacing:.14em;font-size:15px;padding:4px 12px 20px;display:flex;align-items:center;gap:10px}
+.logo b{width:10px;height:10px;border-radius:3px;background:var(--a);box-shadow:0 0 14px var(--a)}
+nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;background:none;border-radius:12px;color:var(--mut);cursor:pointer;text-align:left;transition:.2s}
+nav button:hover{background:var(--card);color:var(--tx)}
+nav button.on{background:color-mix(in srgb,var(--a) 16%,transparent);color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 40%,transparent)}
+main{padding:28px clamp(16px,3vw,40px) 40px;max-width:1200px;width:100%;margin:0 auto}
+.view{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:16px;margin:0 0 14px;font-weight:600}
+.sub{color:var(--mut);margin:0 0 22px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat .n{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.stat .l{color:var(--mut);font-size:13px}
+.clock{font-size:clamp(38px,7vw,60px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 0 30px color-mix(in srgb,var(--a) 50%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer;transition:.2s}
+.btn:hover{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 4px 20px color-mix(in srgb,var(--a) 40%,transparent)}
+.btn.s{padding:6px 8px;border-radius:10px;color:var(--mut)}
+.btn.s:hover{color:var(--tx)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:6px 13px;border-radius:99px;border:1px solid var(--bd);background:none;color:var(--mut);cursor:pointer}
+.chip.on{background:color-mix(in srgb,var(--a) 18%,transparent);color:#fff;border-color:var(--a)}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.05);outline:none}
+input:focus,select:focus,textarea:focus,button:focus-visible{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
+select option{background:#14161b}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--a);padding:0}
+input[type=color]{padding:2px;height:40px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--bd)}
+.task:last-child{border:0}
+.task.done .tt{text-decoration:line-through;color:var(--mut)}
+.task .tb{flex:1;min-width:0}
+.tt{font-weight:500;word-break:break-word}
+.td{color:var(--mut);font-size:13px;word-break:break-word}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--mut);margin-right:6px}
+.tag.High{color:var(--bad);border-color:var(--bad)}.tag.Medium{color:var(--warn);border-color:var(--warn)}.tag.Low{color:var(--ok);border-color:var(--ok)}
+.empty{color:var(--mut);text-align:center;padding:26px 10px}
+.ring{position:relative;width:min(280px,72vw);margin:6px auto}
+.ring svg{width:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--bd)}
+.ring .fg{stroke:var(--a);stroke-linecap:round;transition:stroke-dashoffset .4s linear;filter:drop-shadow(0 0 8px var(--a))}
+.ring .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .t b{font-size:clamp(42px,12vw,56px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ring.run .fg{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 16px var(--a))}}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.note h3{margin:0 0 6px;font-size:16px}
+.note p{margin:0 0 10px;color:var(--mut);white-space:pre-wrap;word-break:break-word;max-height:140px;overflow:hidden}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.slot{padding:9px 10px;margin-top:8px;border-radius:12px;background:color-mix(in srgb,var(--a) 10%,transparent);border-left:3px solid var(--a);font-size:13px}
+.slot small{color:var(--mut);display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dn{text-align:center;color:var(--mut);font-size:12px;padding:4px 0}
+.day{min-height:64px;padding:6px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer;text-align:left;font-size:13px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day:hover{border-color:var(--a)}
+.day.today{border-color:var(--a);box-shadow:0 0 14px color-mix(in srgb,var(--a) 35%,transparent)}
+.day.sel{background:color-mix(in srgb,var(--a) 18%,transparent)}
+.day.off{visibility:hidden}
+.dot{height:5px;border-radius:3px;background:var(--a)}.dot.exam{background:var(--bad)}.dot.due{background:var(--warn)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:160px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:12px;color:var(--mut)}
+.bars i{display:block;width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 30%,transparent));min-height:3px;transition:height .5s}
+.prog{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--a);border-radius:9px;transition:width .6s;box-shadow:0 0 10px var(--a)}
+.tog{width:46px;height:26px;border-radius:99px;border:1px solid var(--bd);background:var(--bd);position:relative;cursor:pointer;padding:0;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tog.on{background:var(--a)}.tog.on::after{transform:translateX(20px)}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.sw.on{border-color:#fff}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.set:last-child{border:0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;z-index:50;animation:in .2s}
+.modal{width:min(480px,100%);max-height:90dvh;overflow:auto;background:#12141a;border:1px solid var(--bd);border-radius:20px;padding:22px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1b1e26;border:1px solid var(--bd);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:60}
+#toast.on{opacity:1}
+@media(max-width:800px){
+#app{display:block}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--bd);background:rgba(10,11,14,.92);z-index:40;gap:2px}
+.logo{display:none}
+nav button{flex-direction:column;gap:2px;font-size:11px;padding:7px 12px;min-width:66px;align-items:center}
+main{padding-bottom:100px}
+#toast{bottom:100px}
+.day{min-height:52px;padding:4px;font-size:12px}
+.ov{align-items:end;padding:0}.modal{border-radius:20px 20px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<div id="toast"></div>
+<script>
+"use strict";
+/* ---------- State & storage ---------- */
+const KEY="studyos.v1";
+const def={tasks:[],notes:[],sched:[],events:[],log:{},set:{name:"Student",accent:"#2f7bff",sound:true,oled:false,goal:10}};
+let S;
+try{S=Object.assign({},def,JSON.parse(localStorage.getItem(KEY)||"{}"));S.set=Object.assign({},def.set,S.set)}catch(e){S=JSON.parse(JSON.stringify(def))}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage is full or blocked")}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+const L=(S_=>k=>S[k])();
+const dlog=d=>S.log[d]||(S.log[d]={mins:0,sessions:0});
+const fmtDate=s=>s?new Date(s+"T00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}):"";
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+/* ---------- Icons ---------- */
+const P={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",tasks:"M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11",focus:"M12 2a10 10 0 100 20 10 10 0 000-20zM12 7v5l3 2",notes:"M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zM14 3v6h6M8 13h8M8 17h5",schedule:"M3 4h18v6H3zM3 14h10v6H3zM17 14h4v6h-4z",calendar:"M3 5h18v16H3zM3 10h18M8 2v4M16 2v4",analytics:"M4 20V10M10 20V4M16 20v-8M22 20H2",settings:"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",plus:"M12 5v14M5 12h14",trash:"M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14",edit:"M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z",play:"M6 4l14 8-14 8z",pause:"M6 4h4v16H6zM14 4h4v16h-4z",reset:"M3 12a9 9 0 109-9 9 9 0 00-7 3.5L3 8M3 3v5h5",left:"M15 18l-6-6 6-6",right:"M9 18l6-6-6-6",vol:"M11 5L6 9H2v6h4l5 4zM15 9a4 4 0 010 6M18 6a8 8 0 010 12",mute:"M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+const VIEWS=[["home","Dashboard"],["tasks","Tasks"],["focus","Focus"],["notes","Notes"],["schedule","Schedule"],["calendar","Calendar"],["analytics","Analytics"],["settings","Settings"]];
+/* ---------- UI helpers ---------- */
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2000)}
+function applyTheme(){const r=document.documentElement.style;r.setProperty("--a",S.set.accent);r.setProperty("--bg",S.set.oled?"#000":"#0a0b0e")}
+function modal(title,fields,vals,onSave,saveLabel){
+  const o=document.createElement("div");o.className="ov";
+  const f=fields.map(x=>{const v=vals[x.k]??x.def??"";let el;
+    if(x.t==="select")el=`<select id="f_${x.k}">${x.o.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?" selected":""}>${b}</option>`).join("")}</select>`;
+    else if(x.t==="area")el=`<textarea id="f_${x.k}" rows="6">${esc(v)}</textarea>`;
+    else el=`<input id="f_${x.k}" type="${x.t||"text"}" value="${esc(v)}" ${x.t==="text"||!x.t?'maxlength="120"':""}>`;
+    return `<label for="f_${x.k}">${x.l}</label>${el}`}).join("");
+  o.innerHTML=`<form class="modal"><h2>${title}</h2>${f}<div class="row" style="margin-top:20px;justify-content:flex-end"><button type="button" class="btn" id="mc">Cancel</button><button class="btn p">${saveLabel||"Save"}</button></div></form>`;
+  document.body.appendChild(o);
+  const close=()=>o.remove();
+  o.onclick=e=>{if(e.target===o)close()};$("#mc").onclick=close;
+  o.querySelector("form").onsubmit=e=>{e.preventDefault();const out={};
+    for(const x of fields)out[x.k]=o.querySelector("#f_"+x.k).value.trim();
+    const bad=fields.find(x=>x.req&&!out[x.k]);if(bad){toast(bad.l+" is required");return}
+    onSave(out);close();save();render()};
+  const first=o.querySelector("input,textarea");first&&first.focus();
+}
+const empty=(m)=>`<div class="empty">${m}</div>`;
+/* ---------- Navigation ---------- */
+let view=location.hash.slice(1)||"home";if(!VIEWS.some(v=>v[0]===view))view="home";
+function go(v){view=v;history.replaceState(null,"","#"+v);render();window.scrollTo(0,0)}
+function renderNav(){$("#nav").innerHTML=`<div class="logo"><b></b>STUDY OS</div>`+VIEWS.map(([k,n])=>`<button data-a="go" data-id="${k}" class="${k===view?"on":""}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join("")}
+/* ---------- Views ---------- */
+const V={};
+let calM=new Date(),calSel=today(),taskF="all",noteQ="",noteS="All";
+V.home=()=>{
+  const now=new Date(),h=now.getHours(),g=h<5?"Good night":h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+  const open=S.tasks.filter(t=>!t.done),td=today();
+  const dueToday=open.filter(t=>t.due&&t.due<=td);
+  const mins=dlog(td).mins,week=weekDates().reduce((a,d)=>a+(S.log[d]?.mins||0),0),goal=S.set.goal*60,pct=Math.min(100,Math.round(week/goal*100));
+  const subs=new Set([...S.sched.map(s=>s.subject),...S.notes.map(n=>n.subject)].filter(Boolean));
+  const up=allDated().filter(e=>e.date>=td).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  return `<div class="view"><div class="head"><div><h1>${g}, ${esc(S.set.name)}</h1><p class="sub" id="dDate"></p></div><div class="clock" id="dClock"></div></div>
+  <div class="grid g4">
+   <div class="card stat"><div class="n">${open.length}</div><div class="l">Tasks remaining</div></div>
+   <div class="card stat"><div class="n">${fmtMins(mins)}</div><div class="l">Studied today</div></div>
+   <div class="card stat"><div class="n">${subs.size}</div><div class="l">Active subjects</div></div>
+   <div class="card stat"><div class="n">${pct}%</div><div class="l">Weekly goal (${fmtMins(week)} of ${S.set.goal}h)</div><div class="prog"><i style="width:${pct}%"></i></div></div>
+  </div>
+  <div class="row" style="margin:16px 0"><button class="btn p" data-a="taskNew">${ic("plus")}New task</button><button class="btn" data-a="go" data-id="focus">${ic("focus")}Start focus</button><button class="btn" data-a="noteNew">${ic("notes")}New note</button><button class="btn" data-a="evNew">${ic("calendar")}Add event</button></div>
+  <div class="grid g2"><div class="card"><h2>Due today & overdue</h2>${dueToday.length?dueToday.map(taskRow).join(""):empty("Nothing due. Enjoy the calm.")}</div>
+  <div class="card"><h2>Coming up</h2>${up.length?up.map(e=>`<div class="task"><div class="tb"><div class="tt">${esc(e.title)}</div><div class="td">${fmtDate(e.date)}</div></div><span class="tag ${e.kind==="exam"?"High":e.kind==="due"?"Medium":""}">${e.kind==="exam"?"Exam":e.kind==="due"?"Deadline":"Event"}</span></div>`).join(""):empty("No upcoming events or deadlines.")}</div></div></div>`;
+};
+function fmtMins(m){return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+"m"}
+function weekDates(){const d=new Date(),k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return ymd(x)})}
+function allDated(){return [...S.events.map(e=>({...e,kind:e.type==="Exam"?"exam":"event"})),...S.tasks.filter(t=>t.due&&!t.done).map(t=>({id:t.id,title:t.title,date:t.due,kind:"due"}))]}
+function taskRow(t){return `<div class="task ${t.done?"done":""}"><input type="checkbox" data-a="taskDone" data-id="${t.id}" ${t.done?"checked":""} aria-label="Complete"><div class="tb"><div class="tt">${esc(t.title)}</div>${t.desc?`<div class="td">${esc(t.desc)}</div>`:""}<div style="margin-top:5px"><span class="tag ${t.pri}">${t.pri}</span>${t.due?`<span class="tag">${fmtDate(t.due)}</span>`:""}</div></div><button class="btn s" data-a="taskEdit" data-id="${t.id}" aria-label="Edit">${ic("edit")}</button><button class="btn s" data-a="taskDel" data-id="${t.id}" aria-label="Delete">${ic("trash")}</button></div>`}
+V.tasks=()=>{
+  const td=today(),F={all:t=>1,today:t=>t.due===td,active:t=>!t.done,done:t=>t.done,high:t=>t.pri==="High"&&!t.done};
+  const po={High:0,Medium:1,Low:2};
+  const list=S.tasks.filter(F[taskF]).sort((a,b)=>a.done-b.done||(a.due||"9").localeCompare(b.due||"9")||po[a.pri]-po[b.pri]);
+  return `<div class="view"><div class="head"><div><h1>Tasks</h1><p class="sub">${S.tasks.filter(t=>!t.done).length} open, ${S.tasks.filter(t=>t.done).length} completed</p></div><button class="btn p" data-a="taskNew">${ic("plus")}New task</button></div>
+  <div class="chips">${[["all","All"],["today","Today"],["active","Active"],["high","High priority"],["done","Completed"]].map(([k,n])=>`<button class="chip ${taskF===k?"on":""}" data-a="taskF" data-id="${k}">${n}</button>`).join("")}</div>
+  <div class="card">${list.length?list.map(taskRow).join(""):empty("No tasks here. Add one to get started.")}</div></div>`};
+const T={focus:25,short:5,long:15};let tm={mode:"focus",left:1500,run:false,end:0,ctx:null};
+V.focus=()=>{const d=dlog(today()),tot=Object.values(S.log).reduce((a,x)=>[a[0]+x.sessions,a[1]+x.mins],[0,0]);
+  return `<div class="view"><h1>Focus</h1><p class="sub">Work in sessions, rest in between.</p>
+  <div class="grid g2"><div class="card" style="text-align:center"><div class="chips" style="justify-content:center">${[["focus","Focus 25"],["short","Short break 5"],["long","Long break 15"]].map(([k,n])=>`<button class="chip ${tm.mode===k?"on":""}" data-a="mode" data-id="${k}">${n}</button>`).join("")}</div>
+  <div class="ring ${tm.run?"run":""}" id="ring"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="fg" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg><div class="t"><b id="tmT">25:00</b><span class="td" id="tmM"></span></div></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn p" id="tmGo" data-a="tmToggle">${ic("play")}Start</button><button class="btn" data-a="tmReset">${ic("reset")}Reset</button><button class="btn" data-a="snd" aria-label="Toggle sound">${ic(S.set.sound?"vol":"mute")}${S.set.sound?"Sound on":"Muted"}</button></div></div>
+  <div class="grid" style="align-content:start"><div class="card stat"><div class="n">${d.sessions}</div><div class="l">Sessions today (${fmtMins(d.mins)})</div></div><div class="card stat"><div class="n">${tot[0]}</div><div class="l">Total sessions</div></div><div class="card stat"><div class="n">${fmtMins(tot[1])}</div><div class="l">Total focus time</div></div></div></div></div>`};
+function tmPaint(){const m=Math.floor(tm.left/60),s=tm.left%60,str=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  document.title=tm.run?str+" · STUDY OS":"STUDY OS";
+  const a=$("#tmT");if(!a)return;a.textContent=str;
+  $("#tmM").textContent=tm.mode==="focus"?"Focus":"Break";
+  $("#fg").style.strokeDashoffset=565.5*(1-tm.left/(T[tm.mode]*60));
+  $("#ring").classList.toggle("run",tm.run);
+  $("#tmGo").innerHTML=ic(tm.run?"pause":"play")+(tm.run?"Pause":"Start")}
+function beep(){if(!S.set.sound)return;try{const c=tm.ctx||(tm.ctx=new (window.AudioContext||window.webkitAudioContext)());[0,.25,.5].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=t?880:660;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.2);o.start(c.currentTime+t);o.stop(c.currentTime+t+.22)})}catch(e){}}
+let fcount=0;
+setInterval(()=>{if(!tm.run)return;tm.left=Math.max(0,Math.round((tm.end-Date.now())/1000));
+  if(tm.left<=0){tm.run=false;beep();
+    if(tm.mode==="focus"){const d=dlog(today());d.sessions++;d.mins+=T.focus;fcount++;save();toast("Focus session complete");setMode(fcount%4===0?"long":"short")}
+    else{toast("Break over. Ready to focus?");setMode("focus")}
+    if(view==="focus"||view==="home"||view==="analytics")render();return}
+  tmPaint()},250);
+function setMode(m){tm.mode=m;tm.left=T[m]*60;tm.run=false;tmPaint()}
+V.notes=()=>{const subs=["All",...new Set(S.notes.map(n=>n.subject).filter(Boolean))];if(!subs.includes(noteS))noteS="All";
+  const q=noteQ.toLowerCase(),list=S.notes.filter(n=>(noteS==="All"||n.subject===noteS)&&(n.title+n.body+n.subject).toLowerCase().includes(q)).sort((a,b)=>b.upd-a.upd);
+  return `<div class="view"><div class="head"><div><h1>Notes</h1><p class="sub">${S.notes.length} notes</p></div><button class="btn p" data-a="noteNew">${ic("plus")}New note</button></div>
+  <input id="noteQ" placeholder="Search notes" value="${esc(noteQ)}" style="margin-bottom:12px">
+  <div class="chips">${subs.map(s=>`<button class="chip ${s===noteS?"on":""}" data-a="noteS" data-id="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  ${list.length?`<div class="notes">${list.map(n=>`<div class="card note"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="row" style="justify-content:space-between"><div><span class="tag">${esc(n.subject||"General")}</span><span class="td">${new Date(n.upd).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span></div><div><button class="btn s" data-a="noteEdit" data-id="${n.id}" aria-label="Edit">${ic("edit")}</button><button class="btn s" data-a="noteDel" data-id="${n.id}" aria-label="Delete">${ic("trash")}</button></div></div></div>`).join("")}</div>`:`<div class="card">${empty(S.notes.length?"No notes match your search.":"No notes yet. Capture your first idea.")}</div>`}</div>`};
+V.schedule=()=>`<div class="view"><div class="head"><div><h1>Schedule</h1><p class="sub">Your weekly study timetable</p></div><button class="btn p" data-a="schNew">${ic("plus")}Add item</button></div>
+  <div class="week">${DAYS.map((d,i)=>{const it=S.sched.filter(s=>+s.day===i).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="card"><h2 style="${i===(new Date().getDay()+6)%7?"color:var(--a)":""}">${d}</h2>${it.length?it.map(s=>`<div class="slot"><b>${esc(s.subject)}</b>${s.activity?`<small>${esc(s.activity)}</small>`:""}<small>${s.start} – ${s.end}</small><div><button class="btn s" data-a="schEdit" data-id="${s.id}" aria-label="Edit">${ic("edit")}</button><button class="btn s" data-a="schDel" data-id="${s.id}" aria-label="Delete">${ic("trash")}</button></div></div>`).join(""):`<div class="td">Free day</div>`}</div>`}).join("")}</div></div>`;
+V.calendar=()=>{const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),ev=allDated(),td=today();
+  let cells="";for(let i=0;i<first;i++)cells+=`<div class="day off"></div>`;
+  for(let d=1;d<=n;d++){const ds=ymd(new Date(y,m,d)),es=ev.filter(e=>e.date===ds);cells+=`<button class="day ${ds===td?"today":""} ${ds===calSel?"sel":""}" data-a="calSel" data-id="${ds}">${d}${es.slice(0,3).map(e=>`<span class="dot ${e.kind}"></span>`).join("")}</button>`}
+  const sel=ev.filter(e=>e.date===calSel);
+  return `<div class="view"><div class="head"><div><h1>Calendar</h1><p class="sub"><span class="tag">Event</span><span class="tag High">Exam</span><span class="tag Medium">Task deadline</span></p></div><button class="btn p" data-a="evNew">${ic("plus")}Add event</button></div>
+  <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn s" data-a="calMove" data-id="-1" aria-label="Previous month">${ic("left")}</button><h2 style="margin:0">${calM.toLocaleDateString(undefined,{month:"long",year:"numeric"})}</h2><button class="btn s" data-a="calMove" data-id="1" aria-label="Next month">${ic("right")}</button></div>
+  <div class="cal">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dn">${d}</div>`).join("")}${cells}</div></div>
+  <div class="card"><h2>${new Date(calSel+"T00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</h2>${sel.length?sel.map(e=>`<div class="task"><div class="tb"><div class="tt">${esc(e.title)}</div><span class="tag ${e.kind==="exam"?"High":e.kind==="due"?"Medium":""}">${e.kind==="exam"?"Exam":e.kind==="due"?"Deadline":"Event"}</span></div>${e.kind!=="due"?`<button class="btn s" data-a="evEdit" data-id="${e.id}" aria-label="Edit">${ic("edit")}</button><button class="btn s" data-a="evDel" data-id="${e.id}" aria-label="Delete">${ic("trash")}</button>`:""}</div>`).join(""):empty("Nothing scheduled this day.")}<button class="btn" style="margin-top:12px" data-a="evNew">${ic("plus")}Add to this day</button></div></div></div>`};
+function bars(vals,labels,u){const mx=Math.max(...vals,1);return `<div class="bars">${vals.map((v,i)=>`<div><span>${v?v+u:""}</span><i style="height:${Math.round(v/mx*100)}%"></i><span>${labels[i]}</span></div>`).join("")}</div>`}
+V.analytics=()=>{const wd=weekDates(),lb=["M","T","W","T","F","S","S"],mins=wd.map(d=>S.log[d]?.mins||0),done=wd.map(d=>S.tasks.filter(t=>t.doneAt===d).length);
+  const tot=Object.values(S.log).reduce((a,x)=>[a[0]+x.sessions,a[1]+x.mins],[0,0]),dn=S.tasks.filter(t=>t.done).length,rate=S.tasks.length?Math.round(dn/S.tasks.length*100):0,wk=mins.reduce((a,b)=>a+b,0),gp=Math.min(100,Math.round(wk/(S.set.goal*60)*100));
+  return `<div class="view"><h1>Analytics</h1><p class="sub">Your progress this week</p>
+  <div class="grid g4"><div class="card stat"><div class="n">${fmtMins(tot[1])}</div><div class="l">Total study time</div></div><div class="card stat"><div class="n">${dn}</div><div class="l">Tasks completed</div></div><div class="card stat"><div class="n">${tot[0]}</div><div class="l">Focus sessions</div></div><div class="card stat"><div class="n">${rate}%</div><div class="l">Completion rate</div><div class="prog"><i style="width:${rate}%"></i></div></div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Study minutes by day</h2>${bars(mins,lb,"m")}</div><div class="card"><h2>Tasks completed by day</h2>${bars(done,lb,"")}</div></div>
+  <div class="card" style="margin-top:14px"><h2>Weekly goal: ${fmtMins(wk)} of ${S.set.goal}h</h2><div class="prog"><i style="width:${gp}%"></i></div></div></div>`};
+const SW=["#2f7bff","#22d3ee","#8b5cf6","#ec4899","#34d399","#f59e0b"];
+V.settings=()=>`<div class="view"><h1>Settings</h1><p class="sub">Make STUDY OS yours</p><div class="card">
+  <div class="set"><div style="flex:1"><b>Student name</b><input id="sName" value="${esc(S.set.name)}" maxlength="30" style="margin-top:6px"></div></div>
+  <div class="set"><div><b>Accent color</b><div class="row" style="margin-top:8px">${SW.map(c=>`<button class="sw ${c===S.set.accent?"on":""}" style="background:${c}" data-a="accent" data-id="${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="sCol" value="${S.set.accent}" style="width:50px"></div></div></div>
+  <div class="set"><div><b>Dark theme</b><div class="td">Always on. Pure black mode below saves battery on OLED.</div></div></div>
+  <div class="set"><div><b>Pure black background</b></div><button class="tog ${S.set.oled?"on":""}" data-a="oled" aria-label="Toggle pure black"></button></div>
+  <div class="set"><div><b>Timer sound</b><div class="td">Chime when a session ends</div></div><button class="tog ${S.set.sound?"on":""}" data-a="snd" aria-label="Toggle sound"></button></div>
+  <div class="set"><div style="flex:1"><b>Weekly study goal (hours)</b><input id="sGoal" type="number" min="1" max="100" value="${S.set.goal}" style="margin-top:6px;max-width:120px"></div></div>
+  <div class="set"><div><b>Reset all data</b><div class="td">Deletes tasks, notes, schedule, events and stats</div></div><button class="btn" style="color:var(--bad)" data-a="reset">Reset data</button></div></div></div>`;
+/* ---------- Render ---------- */
+function render(){renderNav();$("#main").innerHTML=V[view]();if(view==="focus")tmPaint();tick()}
+function tick(){const c=$("#dClock");if(!c)return;const n=new Date();c.textContent=n.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});$("#dDate").textContent=n.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}
+setInterval(tick,1000);
+/* ---------- Actions ---------- */
+const taskF_=[{k:"title",l:"Title",req:1},{k:"desc",l:"Description",t:"area"},{k:"due",l:"Due date",t:"date"},{k:"pri",l:"Priority",t:"select",o:[["Low","Low"],["Medium","Medium"],["High","High"]],def:"Medium"}];
+const A={
+ go:v=>go(v),
+ taskNew:()=>modal("New task",taskF_,{due:view==="tasks"&&taskF==="today"?today():""},o=>S.tasks.unshift({id:uid(),...o,done:false}),"Add task"),
+ taskEdit:id=>{const t=S.tasks.find(x=>x.id===id);modal("Edit task",taskF_,t,o=>Object.assign(t,o))},
+ taskDel:id=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();render();toast("Task deleted")},
+ taskDone:id=>{const t=S.tasks.find(x=>x.id===id);t.done=!t.done;t.doneAt=t.done?today():null;save();render();if(t.done)toast("Task completed")},
+ taskF:k=>{taskF=k;render()},
+ mode:m=>{setMode(m);render()},
+ tmToggle:()=>{if(tm.run){tm.run=false}else{tm.end=Date.now()+tm.left*1000;tm.run=true;try{tm.ctx=tm.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}tmPaint()},
+ tmReset:()=>{tm.run=false;tm.left=T[tm.mode]*60;tmPaint()},
+ snd:()=>{S.set.sound=!S.set.sound;save();render()},
+ noteNew:()=>modal("New note",noteF(),{},o=>S.notes.unshift({id:uid(),...o,upd:Date.now()}),"Save note"),
+ noteEdit:id=>{const n=S.notes.find(x=>x.id===id);modal("Edit note",noteF(),n,o=>Object.assign(n,o,{upd:Date.now()}))},
+ noteDel:id=>{S.notes=S.notes.filter(x=>x.id!==id);save();render();toast("Note deleted")},
+ noteS:s=>{noteS=s;render()},
+ schNew:()=>modal("Add schedule item",schF,{start:"09:00",end:"10:00"},o=>S.sched.push({id:uid(),...o}),"Add item"),
+ schEdit:id=>{const s=S.sched.find(x=>x.id===id);modal("Edit schedule item",schF,s,o=>Object.assign(s,o))},
+ schDel:id=>{S.sched=S.sched.filter(x=>x.id!==id);save();render();toast("Item deleted")},
+ calMove:d=>{calM=new Date(calM.getFullYear(),calM.getMonth()+ +d,1);render()},
+ calSel:d=>{calSel=d;render()},
+ evNew:()=>modal("Add event",evF,{date:view==="calendar"?calSel:today()},o=>S.events.push({id:uid(),...o}),"Add event"),
+ evEdit:id=>{const e=S.events.find(x=>x.id===id);modal("Edit event",evF,e,o=>Object.assign(e,o))},
+ evDel:id=>{S.events=S.events.filter(x=>x.id!==id);save();render();toast("Event deleted")},
+ accent:c=>{S.set.accent=c;save();applyTheme();render()},
+ oled:()=>{S.set.oled=!S.set.oled;save();applyTheme();render()},
+ reset:()=>{if(confirm("Delete ALL tasks, notes, schedule, events and stats? This cannot be undone.")){localStorage.removeItem(KEY);S=JSON.parse(JSON.stringify(def));applyTheme();render();toast("All data reset")}}
+};
+const noteF=()=>[{k:"title",l:"Title",req:1},{k:"subject",l:"Subject",def:""},{k:"body",l:"Note",t:"area"}];
+const schF=[{k:"subject",l:"Subject",req:1},{k:"activity",l:"Activity (optional)"},{k:"day",l:"Day",t:"select",o:DAYS.map((d,i)=>[i,d])},{k:"start",l:"Start",t:"time",req:1},{k:"end",l:"End",t:"time",req:1}];
+const evF=[{k:"title",l:"Title",req:1},{k:"date",l:"Date",t:"date",req:1},{k:"type",l:"Type",t:"select",o:[["Event","Event"],["Exam","Exam"]],def:"Event"}];
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;if(el.type==="checkbox"){A[el.dataset.a](el.dataset.id);return}A[el.dataset.a]?.(el.dataset.id)});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="noteQ"){noteQ=t.value;const p=t.selectionStart;render();const n=$("#noteQ");n.focus();n.setSelectionRange(p,p)}
+ else if(t.id==="sName"){S.set.name=t.value.trim()||"Student";save()}
+ else if(t.id==="sCol"){S.set.accent=t.value;save();applyTheme()}
+ else if(t.id==="sGoal"){S.set.goal=Math.max(1,Math.min(100,+t.value||10));save()}});
+document.addEventListener("change",e=>{if(e.target.id==="sCol")render()});
+window.addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(V[v]&&v!==view){view=v;render()}});
+applyTheme();render();
+</script>
+</body>
+</html>
